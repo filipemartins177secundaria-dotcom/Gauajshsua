@@ -1,0 +1,1770 @@
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local player = Players.LocalPlayer
+
+-- Remove telas antigas se existirem
+if CoreGui:FindFirstChild("PedroMonobola_Login") then
+    CoreGui.PedroMonobola_Login:Destroy()
+end
+
+-- ================= TELA DE LOGIN COM RGB =================
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "PedroMonobola_Login"
+ScreenGui.Parent = CoreGui
+ScreenGui.IgnoreGuiInset = true
+
+local Background = Instance.new("Frame")
+Background.Size = UDim2.new(1, 0, 1, 0)
+Background.BackgroundColor3 = Color3.fromRGB(45, 8, 12)
+Background.BackgroundTransparency = 0.4
+Background.Parent = ScreenGui
+
+local RGBBorder = Instance.new("UIStroke")
+RGBBorder.Thickness = 3
+RGBBorder.Parent = Background
+
+task.spawn(function()
+    while RGBBorder and RGBBorder.Parent do
+        for i = 0, 1, 0.005 do
+            if not RGBBorder or not RGBBorder.Parent then break end
+            RGBBorder.Color = Color3.fromRGB(220, 20, 40)
+            task.wait(0.02)
+        end
+    end
+end)
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 320, 0, 240)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -120)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 10, 12)
+MainFrame.Parent = Background
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 10)
+MainCorner.Parent = MainFrame
+
+local FrameRGB = Instance.new("UIStroke")
+FrameRGB.Thickness = 2
+FrameRGB.Parent = MainFrame
+
+task.spawn(function()
+    while FrameRGB and FrameRGB.Parent do
+        for i = 1, 0, -0.005 do
+            if not FrameRGB or not FrameRGB.Parent then break end
+            FrameRGB.Color = Color3.fromRGB(220, 20, 40)
+            task.wait(0.02)
+        end
+    end
+end)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 18
+Title.Font = Enum.Font.GothamBold
+Title.Text = "PEDRO MONOBOLA HUB - LOGIN"
+Title.Parent = MainFrame
+
+local UserBox = Instance.new("TextBox")
+UserBox.Size = UDim2.new(0, 260, 0, 40)
+UserBox.Position = UDim2.new(0.5, -130, 0, 65)
+UserBox.BackgroundColor3 = Color3.fromRGB(40, 20, 24)
+UserBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+UserBox.PlaceholderText = "Digite seu Usuário..."
+UserBox.Text = ""
+UserBox.TextSize = 14
+UserBox.Font = Enum.Font.Gotham
+UserBox.Parent = MainFrame
+
+local UserCorner = Instance.new("UICorner")
+UserCorner.CornerRadius = UDim.new(0, 6)
+UserCorner.Parent = UserBox
+
+local PassBox = Instance.new("TextBox")
+PassBox.Size = UDim2.new(0, 260, 0, 40)
+PassBox.Position = UDim2.new(0.5, -130, 0, 115)
+PassBox.BackgroundColor3 = Color3.fromRGB(40, 20, 24)
+PassBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+PassBox.PlaceholderText = "Digite sua Senha..."
+PassBox.Text = ""
+PassBox.TextSize = 14
+PassBox.Font = Enum.Font.Gotham
+PassBox.Parent = MainFrame
+
+local PassCorner = Instance.new("UICorner")
+PassCorner.CornerRadius = UDim.new(0, 6)
+PassCorner.Parent = PassBox
+
+local LoginBtn = Instance.new("TextButton")
+LoginBtn.Size = UDim2.new(0, 260, 0, 40)
+LoginBtn.Position = UDim2.new(0.5, -130, 0, 175)
+LoginBtn.BackgroundColor3 = Color3.fromRGB(220, 20, 40)
+LoginBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+LoginBtn.Text = "ENTRAR"
+LoginBtn.TextSize = 15
+LoginBtn.Font = Enum.Font.GothamBold
+LoginBtn.Parent = MainFrame
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 6)
+BtnCorner.Parent = LoginBtn
+
+-- Ação do Botão de Login
+LoginBtn.MouseButton1Click:Connect(function()
+    if UserBox.Text == "1" and PassBox.Text == "1" then
+        -- DESTRÓI COMPLETAMENTE A TELA DE LOGIN E A CAMADA PRETA DA TELA INTEIRA
+        ScreenGui:Destroy()
+
+        -- ================= NOTIFICAÇÃO DE BEM-VINDO =================
+        local NotifGui = Instance.new("ScreenGui")
+        NotifGui.Name = "PedroMonobola_Welcome"
+        NotifGui.Parent = CoreGui
+        NotifGui.IgnoreGuiInset = true
+
+        local NotifFrame = Instance.new("Frame")
+        NotifFrame.Size = UDim2.new(0, 300, 0, 60)
+        NotifFrame.Position = UDim2.new(0.5, -150, 0, -80)
+        NotifFrame.BackgroundColor3 = Color3.fromRGB(35, 10, 14)
+        NotifFrame.Parent = NotifGui
+
+        local NotifCorner = Instance.new("UICorner")
+        NotifCorner.CornerRadius = UDim.new(0, 8)
+        NotifCorner.Parent = NotifFrame
+
+        local NotifStroke = Instance.new("UIStroke")
+        NotifStroke.Thickness = 2
+        NotifStroke.Color = Color3.fromRGB(220, 20, 40)
+        NotifStroke.Parent = NotifFrame
+
+        local NotifText = Instance.new("TextLabel")
+        NotifText.Size = UDim2.new(1, 0, 1, 0)
+        NotifText.BackgroundTransparency = 1
+        NotifText.TextColor3 = Color3.fromRGB(255, 255, 255)
+        NotifText.TextSize = 15
+        NotifText.Font = Enum.Font.GothamBold
+        NotifText.Text = "Seja Bem-Vindo, PEDRO MONOBOLA HUB!"
+        NotifText.Parent = NotifFrame
+
+        NotifFrame:TweenPosition(UDim2.new(0.5, -150, 0, 30), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.5, true)
+        task.wait(2.5)
+        NotifFrame:TweenPosition(UDim2.new(0.5, -150, 0, -80), Enum.EasingDirection.In, Enum.EasingStyle.Quad, 0.5, true)
+        task.wait(0.5)
+        NotifGui:Destroy()
+
+        -- ================= SEU MOD / SCRIPT PRINCIPAL =================
+        -- A partir daqui o seu mod abre livre de qualquer interferência
+        print("Login efetuado com sucesso! Mod liberado.")
+
+    else
+        LoginBtn.Text = "DADOS INCORRETOS!"
+        LoginBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+        task.wait(1.5)
+        LoginBtn.Text = "ENTRAR"
+        LoginBtn.BackgroundColor3 = Color3.fromRGB(220, 20, 40)
+    end
+end)
+
+  -- PAINELADMIN  --
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local UserInputService = game:GetService("UserInputService")
+local Camera = Workspace.CurrentCamera
+local player = Players.LocalPlayer
+
+local guiParent = (syn and syn.protect_gui) and CoreGui or player:FindFirstChildOfClass("PlayerGui")
+
+if player.PlayerGui:FindFirstChild("PedroMonobola_Hub") then
+    player.PlayerGui.PedroMonobola_Hub:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local MinimizeBtn = Instance.new("TextButton")
+
+-- Sistema de Abas Principais
+local TabContainer = Instance.new("Frame")
+local TabFarmBtn = Instance.new("TextButton")
+local TabESPBtn = Instance.new("TextButton")
+local TabTrollsBtn = Instance.new("TextButton")
+local TabAdmBtn = Instance.new("TextButton")
+local TabScript2Btn = Instance.new("TextButton")
+local ContentContainer = Instance.new("Frame")
+local FarmPage = Instance.new("Frame")
+local ESPPage = Instance.new("Frame")
+local TrollsPage = Instance.new("Frame")
+local AdmPage = Instance.new("Frame")
+local Script2Page = Instance.new("Frame")
+
+-- Botões Farm
+local SpeedToggle = Instance.new("TextButton")
+local SpeedBox = Instance.new("TextBox")
+local SpeedApplyBtn = Instance.new("TextButton")
+local NoclipToggle = Instance.new("TextButton")
+local AutoFarmToggle = Instance.new("TextButton")
+local ModeToggle = Instance.new("TextButton")
+local RangeBox = Instance.new("TextBox")
+local SavePosBtn = Instance.new("TextButton")
+local BackPosBtn = Instance.new("TextButton")
+local RegenBtn = Instance.new("TextButton")
+
+-- Toast
+local ToastContainer = Instance.new("Frame")
+local ToastLayout = Instance.new("UIListLayout")
+
+-- Pop-up Confirmar Kill
+local ConfirmKillFrame = Instance.new("Frame")
+local ConfirmText = Instance.new("TextLabel")
+local ConfirmYesBtn = Instance.new("TextButton")
+local ConfirmNoBtn = Instance.new("TextButton")
+
+local safePosition = Vector3.new(0, 20, 0)
+
+ScreenGui.Parent = guiParent
+ScreenGui.Name = "PedroMonobola_Hub"
+ScreenGui.ResetOnSpawn = false
+
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 10, 12)
+MainFrame.BorderSizePixel = 0
+MainFrame.Size = UDim2.new(0, 240, 0, 380)
+MainFrame.Position = UDim2.new(0.5, -120, 0.5, -190)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local CornerMain = Instance.new("UICorner")
+CornerMain.CornerRadius = UDim.new(0, 8)
+CornerMain.Parent = MainFrame
+
+Title.Parent = MainFrame
+Title.Text = "  PEDRO MONOBOLA HUB"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 14
+Title.Font = Enum.Font.GothamBold
+Title.Size = UDim2.new(1, 0, 0, 35)
+Title.BackgroundColor3 = Color3.fromRGB(45, 8, 12)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local CornerTitle = Instance.new("UICorner")
+CornerTitle.CornerRadius = UDim.new(0, 8)
+CornerTitle.Parent = Title
+
+MinimizeBtn.Parent = Title
+MinimizeBtn.Size = UDim2.new(0, 30, 0, 30)
+MinimizeBtn.Position = UDim2.new(1, -35, 0, 2.5)
+MinimizeBtn.Text = "-"
+MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeBtn.TextSize = 16
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+MinimizeBtn.BorderSizePixel = 0
+
+local CornerMin = Instance.new("UICorner")
+CornerMin.CornerRadius = UDim.new(0, 6)
+CornerMin.Parent = MinimizeBtn
+
+TabContainer.Parent = MainFrame
+TabContainer.Size = UDim2.new(1, 0, 0, 30)
+TabContainer.Position = UDim2.new(0, 0, 0, 35)
+TabContainer.BackgroundTransparency = 1
+
+TabFarmBtn.Parent = TabContainer
+TabFarmBtn.Size = UDim2.new(0.2, 0, 0, 30)
+TabFarmBtn.Text = "Farm"
+TabFarmBtn.Font = Enum.Font.GothamBold
+TabFarmBtn.TextSize = 11
+TabFarmBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+TabFarmBtn.BackgroundColor3 = Color3.fromRGB(55, 15, 20)
+TabFarmBtn.BorderSizePixel = 0
+
+TabESPBtn.Parent = TabContainer
+TabESPBtn.Size = UDim2.new(0.2, 0, 0, 30)
+TabESPBtn.Position = UDim2.new(0.2, 0, 0, 0)
+TabESPBtn.Text = "ESP"
+TabESPBtn.Font = Enum.Font.GothamBold
+TabESPBtn.TextSize = 11
+TabESPBtn.TextColor3 = Color3.fromRGB(150, 150, 150)
+TabESPBtn.BackgroundColor3 = Color3.fromRGB(35, 10, 14)
+TabESPBtn.BorderSizePixel = 0
+
+TabTrollsBtn.Parent = TabContainer
+TabTrollsBtn.Size = UDim2.new(0.2, 0, 0, 30)
+TabTrollsBtn.Position = UDim2.new(0.4, 0, 0, 0)
+TabTrollsBtn.Text = "TROLS ☠️"
+TabTrollsBtn.Font = Enum.Font.GothamBold
+TabTrollsBtn.TextSize = 11
+TabTrollsBtn.TextColor3 = Color3.fromRGB(150, 150, 150)
+TabTrollsBtn.BackgroundColor3 = Color3.fromRGB(35, 10, 14)
+TabTrollsBtn.BorderSizePixel = 0
+
+TabAdmBtn.Parent = TabContainer
+TabAdmBtn.Size = UDim2.new(0.2, 0, 0, 30)
+TabAdmBtn.Position = UDim2.new(0.6, 0, 0, 0)
+TabAdmBtn.Text = "ADM"
+TabAdmBtn.Font = Enum.Font.GothamBold
+TabAdmBtn.TextSize = 11
+TabAdmBtn.TextColor3 = Color3.fromRGB(150, 150, 150)
+TabAdmBtn.BackgroundColor3 = Color3.fromRGB(35, 10, 14)
+TabAdmBtn.BorderSizePixel = 0
+
+TabScript2Btn.Parent = TabContainer
+TabScript2Btn.Size = UDim2.new(0.2, 0, 0, 30)
+TabScript2Btn.Position = UDim2.new(0.8, 0, 0, 0)
+TabScript2Btn.Text = "SCRIPT 2"
+TabScript2Btn.Font = Enum.Font.GothamBold
+TabScript2Btn.TextSize = 10
+TabScript2Btn.TextColor3 = Color3.fromRGB(150, 150, 150)
+TabScript2Btn.BackgroundColor3 = Color3.fromRGB(35, 10, 14)
+TabScript2Btn.BorderSizePixel = 0
+
+ContentContainer.Parent = MainFrame
+ContentContainer.Size = UDim2.new(1, 0, 0, 280)
+ContentContainer.Position = UDim2.new(0, 0, 0, 65)
+ContentContainer.BackgroundTransparency = 1
+
+FarmPage.Parent = ContentContainer
+FarmPage.Size = UDim2.new(1, 0, 1, 0)
+FarmPage.BackgroundTransparency = 1
+FarmPage.Visible = true
+
+ESPPage.Parent = ContentContainer
+ESPPage.Size = UDim2.new(1, 0, 1, 0)
+ESPPage.BackgroundTransparency = 1
+ESPPage.Visible = false
+
+TrollsPage.Parent = ContentContainer
+TrollsPage.Size = UDim2.new(1, 0, 1, 0)
+TrollsPage.BackgroundTransparency = 1
+TrollsPage.Visible = false
+
+AdmPage.Parent = ContentContainer
+AdmPage.Size = UDim2.new(1, 0, 1, 0)
+AdmPage.BackgroundTransparency = 1
+AdmPage.Visible = false
+
+Script2Page.Parent = ContentContainer
+Script2Page.Size = UDim2.new(1, 0, 1, 0)
+Script2Page.BackgroundTransparency = 1
+Script2Page.Visible = false
+
+ToastContainer.Parent = ScreenGui
+ToastContainer.Size = UDim2.new(0, 220, 0, 110)
+ToastContainer.Position = UDim2.new(0.5, -110, 0.5, 195)
+ToastContainer.BackgroundTransparency = 1
+
+ToastLayout.Parent = ToastContainer
+ToastLayout.SortOrder = Enum.SortOrder.LayoutOrder
+ToastLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+ToastLayout.Padding = UDim.new(0, 4)
+
+ConfirmKillFrame.Parent = ScreenGui
+ConfirmKillFrame.Size = UDim2.new(0, 220, 0, 110)
+ConfirmKillFrame.Position = UDim2.new(0.5, -110, 0.5, -55)
+ConfirmKillFrame.BackgroundColor3 = Color3.fromRGB(55, 15, 20)
+ConfirmKillFrame.Visible = false
+local CornerConfirm = Instance.new("UICorner")
+CornerConfirm.CornerRadius = UDim.new(0, 8)
+CornerConfirm.Parent = ConfirmKillFrame
+
+ConfirmText.Parent = ConfirmKillFrame
+ConfirmText.Size = UDim2.new(1, 0, 0, 50)
+ConfirmText.Position = UDim2.new(0, 0, 0, 10)
+ConfirmText.BackgroundTransparency = 1
+ConfirmText.TextColor3 = Color3.fromRGB(255, 255, 255)
+ConfirmText.TextSize = 14
+ConfirmText.Font = Enum.Font.GothamBold
+ConfirmText.Text = "Confirmar kill fulano?"
+
+ConfirmYesBtn.Parent = ConfirmKillFrame
+ConfirmYesBtn.Size = UDim2.new(0, 90, 0, 35)
+ConfirmYesBtn.Position = UDim2.new(0, 10, 0, 65)
+ConfirmYesBtn.Text = "OK ✅"
+ConfirmYesBtn.Font = Enum.Font.GothamBold
+ConfirmYesBtn.TextSize = 14
+ConfirmYesBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ConfirmYesBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+local CornerYes = Instance.new("UICorner")
+CornerYes.CornerRadius = UDim.new(0, 6)
+CornerYes.Parent = ConfirmYesBtn
+
+ConfirmNoBtn.Parent = ConfirmKillFrame
+ConfirmNoBtn.Size = UDim2.new(0, 90, 0, 35)
+ConfirmNoBtn.Position = UDim2.new(0, 120, 0, 65)
+ConfirmNoBtn.Text = "NÃO ❌😢"
+ConfirmNoBtn.Font = Enum.Font.GothamBold
+ConfirmNoBtn.TextSize = 14
+ConfirmNoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ConfirmNoBtn.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
+local CornerNo = Instance.new("UICorner")
+CornerNo.CornerRadius = UDim.new(0, 6)
+CornerNo.Parent = ConfirmNoBtn
+
+local _G_SpeedEnabled = false
+local _G_NoclipEnabled = false
+local _G_AutoFarmEnabled = false
+local _G_WalkMode = false
+local _G_Minimized = false
+local _G_InfiniteJump = false
+local _G_AntiBanEnabled = false
+local _G_IgnoreTeleport = false
+local _G_LastPos = nil
+
+MinimizeBtn.MouseButton1Click:Connect(function()
+    _G_Minimized = not _G_Minimized
+    ContentContainer.Visible = not _G_Minimized
+    TabContainer.Visible = not _G_Minimized
+
+    if _G_Minimized then
+        MainFrame.Size = UDim2.new(0, 240, 0, 35)
+        MinimizeBtn.Text = "+"
+    else
+        MainFrame.Size = UDim2.new(0, 240, 0, 380)
+        MinimizeBtn.Text = "-"
+    end
+end)
+
+local function SwitchTab(tabName)
+    FarmPage.Visible = (tabName == "Farm")
+    ESPPage.Visible = (tabName == "ESP")
+    TrollsPage.Visible = (tabName == "Trolls")
+    AdmPage.Visible = (tabName == "Adm")
+    Script2Page.Visible = (tabName == "Script2")
+
+    TabFarmBtn.BackgroundColor3 = (tabName == "Farm") and Color3.fromRGB(55, 15, 20) or Color3.fromRGB(35, 10, 14)
+    TabFarmBtn.TextColor3 = (tabName == "Farm") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 150, 150)
+
+    TabESPBtn.BackgroundColor3 = (tabName == "ESP") and Color3.fromRGB(55, 15, 20) or Color3.fromRGB(35, 10, 14)
+    TabESPBtn.TextColor3 = (tabName == "ESP") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 150, 150)
+
+    TabTrollsBtn.BackgroundColor3 = (tabName == "Trolls") and Color3.fromRGB(55, 15, 20) or Color3.fromRGB(35, 10, 14)
+    TabTrollsBtn.TextColor3 = (tabName == "Trolls") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 150, 150)
+
+    TabAdmBtn.BackgroundColor3 = (tabName == "Adm") and Color3.fromRGB(55, 15, 20) or Color3.fromRGB(35, 10, 14)
+    TabAdmBtn.TextColor3 = (tabName == "Adm") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 150, 150)
+
+    TabScript2Btn.BackgroundColor3 = (tabName == "Script2") and Color3.fromRGB(55, 15, 20) or Color3.fromRGB(35, 10, 14)
+    TabScript2Btn.TextColor3 = (tabName == "Script2") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 150, 150)
+end
+
+TabFarmBtn.MouseButton1Click:Connect(function() SwitchTab("Farm") end)
+TabESPBtn.MouseButton1Click:Connect(function() SwitchTab("ESP") end)
+TabTrollsBtn.MouseButton1Click:Connect(function() SwitchTab("Trolls") end)
+TabAdmBtn.MouseButton1Click:Connect(function() SwitchTab("Adm") end)
+TabScript2Btn.MouseButton1Click:Connect(function() SwitchTab("Script2") end)
+
+local function ShowToast(texto)
+    local ToastItem = Instance.new("TextLabel")
+    ToastItem.Parent = ToastContainer
+    ToastItem.Size = UDim2.new(1, 0, 0, 22)
+    ToastItem.BackgroundColor3 = Color3.fromRGB(40, 20, 24)
+    ToastItem.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ToastItem.TextSize = 11
+    ToastItem.Font = Enum.Font.GothamMedium
+    ToastItem.Text = " " .. texto
+    ToastItem.TextXAlignment = Enum.TextXAlignment.Left
+    ToastItem.BackgroundTransparency = 0.2
+
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 4)
+    c.Parent = ToastItem
+
+    task.spawn(function()
+        task.wait(3)
+        if ToastItem then ToastItem:Destroy() end
+    end)
+end
+
+-- FARM PAGE UI
+SpeedToggle.Parent = FarmPage
+SpeedToggle.Size = UDim2.new(0, 105, 0, 30)
+SpeedToggle.Position = UDim2.new(0, 10, 0, 10)
+SpeedToggle.Text = "Speed: OFF"
+SpeedToggle.Font = Enum.Font.GothamSemibold
+SpeedToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+SpeedToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedToggle.TextSize = 11
+
+SpeedBox.Parent = FarmPage
+SpeedBox.Size = UDim2.new(0, 60, 0, 30)
+SpeedBox.Position = UDim2.new(0, 120, 0, 10)
+SpeedBox.Text = "50"
+SpeedBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedBox.BackgroundColor3 = Color3.fromRGB(45, 25, 28)
+SpeedBox.TextSize = 11
+SpeedBox.Font = Enum.Font.Gotham
+
+SpeedApplyBtn.Parent = FarmPage
+SpeedApplyBtn.Size = UDim2.new(0, 35, 0, 30)
+SpeedApplyBtn.Position = UDim2.new(0, 185, 0, 10)
+SpeedApplyBtn.Text = "OK"
+SpeedApplyBtn.Font = Enum.Font.GothamBold
+SpeedApplyBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+SpeedApplyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedApplyBtn.TextSize = 11
+
+SpeedToggle.MouseButton1Click:Connect(function()
+    _G_SpeedEnabled = not _G_SpeedEnabled
+    SpeedToggle.Text = _G_SpeedEnabled and "Speed: ON" or "Speed: OFF"
+    SpeedToggle.BackgroundColor3 = _G_SpeedEnabled and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    ShowToast(_G_SpeedEnabled and "Speed Ativado!" or "Speed Desativado!")
+end)
+
+SpeedApplyBtn.MouseButton1Click:Connect(function()
+    local val = tonumber(SpeedBox.Text)
+    if val then ShowToast("Velocidade alterada: " .. tostring(val)) else ShowToast("Valor inválido!") end
+end)
+
+RunService.RenderStepped:Connect(function()
+    if _G_SpeedEnabled and player.Character and player.Character:FindFirstChild("Humanoid") then
+        local s = tonumber(SpeedBox.Text)
+        if s then player.Character.Humanoid.WalkSpeed = s end
+    end
+end)
+
+NoclipToggle.Parent = FarmPage
+NoclipToggle.Size = UDim2.new(0, 210, 0, 30)
+NoclipToggle.Position = UDim2.new(0, 10, 0, 50)
+NoclipToggle.Text = "Noclip: OFF"
+NoclipToggle.Font = Enum.Font.GothamSemibold
+NoclipToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+NoclipToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+NoclipToggle.TextSize = 11
+
+NoclipToggle.MouseButton1Click:Connect(function()
+    _G_NoclipEnabled = not _G_NoclipEnabled
+    NoclipToggle.Text = _G_NoclipEnabled and "Noclip: ON" or "Noclip: OFF"
+    NoclipToggle.BackgroundColor3 = _G_NoclipEnabled and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    ShowToast(_G_NoclipEnabled and "Noclip Ligado!" or "Noclip Desligado!")
+end)
+
+RunService.Stepped:Connect(function()
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local hrp = player.Character.HumanoidRootPart
+        if _G_NoclipEnabled then
+            for _, part in pairs(player.Character:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    if hrp.Position.Y < -15 then part.CanCollide = true else part.CanCollide = false end
+                end
+            end
+        end
+    end
+end)
+
+ModeToggle.Parent = FarmPage
+ModeToggle.Size = UDim2.new(0, 105, 0, 30)
+ModeToggle.Position = UDim2.new(0, 10, 0, 90)
+ModeToggle.Text = "Modo: Teleporte"
+ModeToggle.Font = Enum.Font.GothamSemibold
+ModeToggle.BackgroundColor3 = Color3.fromRGB(150, 10, 25)
+ModeToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+ModeToggle.TextSize = 10
+
+ModeToggle.MouseButton1Click:Connect(function()
+    _G_WalkMode = not _G_WalkMode
+    if _G_WalkMode then
+        ModeToggle.Text = "Modo: Caminhar Rápido"
+        ModeToggle.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+        ShowToast("Modo: Caminhar Rápido")
+    else
+        ModeToggle.Text = "Modo: Teleporte"
+        ModeToggle.BackgroundColor3 = Color3.fromRGB(150, 10, 25)
+        ShowToast("Modo: Teleporte")
+    end
+end)
+
+RangeBox.Parent = FarmPage
+RangeBox.Size = UDim2.new(0, 100, 0, 30)
+RangeBox.Position = UDim2.new(0, 120, 0, 90)
+RangeBox.Text = "150"
+RangeBox.PlaceholderText = "Raio"
+RangeBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+RangeBox.BackgroundColor3 = Color3.fromRGB(45, 25, 28)
+RangeBox.TextSize = 11
+RangeBox.Font = Enum.Font.Gotham
+
+SavePosBtn.Parent = FarmPage
+SavePosBtn.Size = UDim2.new(0, 100, 0, 28)
+SavePosBtn.Position = UDim2.new(0, 10, 0, 130)
+SavePosBtn.Text = "📍 Gravar Pos"
+SavePosBtn.Font = Enum.Font.GothamSemibold
+SavePosBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+SavePosBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SavePosBtn.TextSize = 11
+
+SavePosBtn.MouseButton1Click:Connect(function()
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        safePosition = player.Character.HumanoidRootPart.Position
+        ShowToast("Posição segura gravada!")
+    end
+end)
+
+BackPosBtn.Parent = FarmPage
+BackPosBtn.Size = UDim2.new(0, 105, 0, 28)
+BackPosBtn.Position = UDim2.new(0, 115, 0, 130)
+BackPosBtn.Text = "⬆️ Subir p/ Terra"
+BackPosBtn.Font = Enum.Font.GothamSemibold
+BackPosBtn.BackgroundColor3 = Color3.fromRGB(120, 70, 30)
+BackPosBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+BackPosBtn.TextSize = 11
+
+BackPosBtn.MouseButton1Click:Connect(function()
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local hrp = player.Character.HumanoidRootPart
+        _G_IgnoreTeleport = true
+        hrp.Velocity = Vector3.new(0, 0, 0)
+        hrp.CFrame = CFrame.new(safePosition + Vector3.new(0, 5, 0))
+        _G_LastPos = hrp.Position
+        _G_IgnoreTeleport = false
+        ShowToast("Retornado para a superfície!")
+    end
+end)
+
+RegenBtn.Parent = FarmPage
+RegenBtn.Size = UDim2.new(0, 210, 0, 28)
+RegenBtn.Position = UDim2.new(0, 10, 0, 165)
+RegenBtn.Text = "❤️ Regerar Vida (Respawn)"
+RegenBtn.Font = Enum.Font.GothamBold
+RegenBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+RegenBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+RegenBtn.TextSize = 11
+
+RegenBtn.MouseButton1Click:Connect(function()
+    if player.Character and player.Character:FindFirstChildOfClass("Humanoid") then
+        player.Character.Humanoid.Health = 0
+        ShowToast("Vida regenerando / Respawnando...")
+    end
+end)
+
+AutoFarmToggle.Parent = FarmPage
+AutoFarmToggle.Size = UDim2.new(0, 210, 0, 35)
+AutoFarmToggle.Position = UDim2.new(0, 10, 0, 202)
+AutoFarmToggle.Text = "Auto Farm: OFF"
+AutoFarmToggle.Font = Enum.Font.GothamBold
+AutoFarmToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+AutoFarmToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+AutoFarmToggle.TextSize = 12
+
+AutoFarmToggle.MouseButton1Click:Connect(function()
+    _G_AutoFarmEnabled = not _G_AutoFarmEnabled
+    AutoFarmToggle.Text = _G_AutoFarmEnabled and "Auto Farm: ON" or "Auto Farm: OFF"
+    AutoFarmToggle.BackgroundColor3 = _G_AutoFarmEnabled and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    if _G_AutoFarmEnabled and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        safePosition = player.Character.HumanoidRootPart.Position
+    end
+    ShowToast(_G_AutoFarmEnabled and "Auto Farm Iniciado!" or "Auto Farm Parado!")
+end)
+
+task.spawn(function()
+    while true do
+        task.wait(0.05)
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            local hrp = player.Character.HumanoidRootPart
+            if hrp.Position.Y < -25 then
+                _G_IgnoreTeleport = true
+                hrp.Velocity = Vector3.new(0, 0, 0)
+                hrp.CFrame = CFrame.new(safePosition + Vector3.new(0, 10, 0))
+                _G_LastPos = hrp.Position
+                _G_IgnoreTeleport = false
+                ShowToast("Modo Flutuante: Puxado de volta para a superfície!")
+                task.wait(0.3)
+            end
+            if _G_AutoFarmEnabled then
+                local maxDist = tonumber(RangeBox.Text) or 150
+                local alvoEncontrado = nil
+                local alturaMinimaRio = 2
+                for _, obj in pairs(workspace:GetDescendants()) do
+                    if obj:IsA("BasePart") and obj.Name == "GoldFood" then
+                        if obj.Position.Y > alturaMinimaRio and (obj.Position - hrp.Position).Magnitude <= maxDist then
+                            alvoEncontrado = obj
+                            break
+                        end
+                    end
+                end
+                if not alvoEncontrado then
+                    for _, obj in pairs(workspace:GetDescendants()) do
+                        if obj:IsA("BasePart") and obj.Name == "Food" then
+                            if obj.Position.Y > alturaMinimaRio and (obj.Position - hrp.Position).Magnitude <= maxDist then
+                                alvoEncontrado = obj
+                                break
+                            end
+                        end
+                    end
+                end
+                if alvoEncontrado then
+                    pcall(function()
+                        if _G_WalkMode then
+                            local velocidadeAtual = tonumber(SpeedBox.Text) or 50
+                            if velocidadeAtual < 16 then velocidadeAtual = 35 end
+                            while _G_AutoFarmEnabled and _G_WalkMode and alvoEncontrado.Parent and (alvoEncontrado.Position - hrp.Position).Magnitude > 3 do
+                                local direcao = (alvoEncontrado.Position - hrp.Position)
+                                local direcaoPlana = Vector3.new(direcao.X, 0, direcao.Z).Unit
+                                hrp.CFrame = CFrame.new(hrp.Position + (direcaoPlana * (velocidadeAtual * 0.04)), alvoEncontrado.Position)
+                                task.wait()
+                            end
+                        else
+                            _G_IgnoreTeleport = true
+                            hrp.CFrame = alvoEncontrado.CFrame
+                            _G_LastPos = hrp.Position
+                            _G_IgnoreTeleport = false
+                            task.wait(0.1)
+                        end
+                    end)
+                end
+            end
+        end
+    end
+end)
+
+-- ESP PAGE UI
+local ESP_Settings = {
+    Lines = {Enabled = false, Color = Color3.fromRGB(255, 255, 255), Thickness = 1},
+    Names = {Enabled = false, Color = Color3.fromRGB(255, 255, 255), Thickness = 1},
+    Distance = {Enabled = false, Color = Color3.fromRGB(255, 255, 255), Thickness = 1},
+    Skeleton = {Enabled = false, Color = Color3.fromRGB(255, 255, 255), Thickness = 1},
+    Box = {Enabled = false, Color = Color3.fromRGB(255, 255, 255), Thickness = 1},
+    Health = {Enabled = false, Color = Color3.fromRGB(255, 255, 255), Thickness = 1},
+    MaxDist = 1500
+}
+local SkeletonJoints = {
+    {"Head", "UpperTorso"}, {"Head", "Torso"}, {"UpperTorso", "LowerTorso"},
+    {"UpperTorso", "LeftUpperArm"}, {"UpperTorso", "RightUpperArm"},
+    {"LeftUpperArm", "LeftLowerArm"}, {"LeftLowerArm", "LeftHand"},
+    {"RightUpperArm", "RightLowerArm"}, {"RightLowerArm", "RightHand"},
+    {"LowerTorso", "LeftUpperLeg"}, {"LowerTorso", "RightUpperLeg"},
+    {"LeftUpperLeg", "LeftLowerLeg"}, {"LeftLowerLeg", "LeftFoot"},
+    {"RightUpperLeg", "RightLowerLeg"}, {"RightLowerLeg", "RightFoot"},
+    {"Torso", "Left Arm"}, {"Torso", "Right Arm"}, {"Torso", "Left Leg"}, {"Torso", "Right Leg"}
+}
+local Drawings = {}
+local function GetDrawings(plr)
+    if not Drawings[plr] then
+        Drawings[plr] = {Box = Drawing.new("Square"), Name = Drawing.new("Text"), Distance = Drawing.new("Text"), Health = Drawing.new("Text"), Tracer = Drawing.new("Line"), Skeleton = {}}
+        local d = Drawings[plr]
+        d.Box.Thickness = 1; d.Box.Filled = false; d.Name.Size = 13; d.Name.Center = true; d.Name.Outline = true; d.Name.Font = 2
+        d.Distance.Size = 13; d.Distance.Center = true; d.Distance.Outline = true; d.Distance.Font = 2
+        d.Health.Size = 13; d.Health.Center = true; d.Health.Outline = true; d.Health.Font = 2; d.Tracer.Thickness = 1
+        for i=1, 15 do d.Skeleton[i] = Drawing.new("Line"); d.Skeleton[i].Thickness = 1; d.Skeleton[i].Visible = false end
+    end
+    return Drawings[plr]
+end
+local function ClearDrawings(plr)
+    if Drawings[plr] then
+        for _, d in pairs(Drawings[plr]) do
+            if typeof(d) == "table" then for _, line in pairs(d) do line:Remove() end else d:Remove() end
+        end
+        Drawings[plr] = nil
+    end
+end
+Players.PlayerRemoving:Connect(ClearDrawings)
+RunService.RenderStepped:Connect(function()
+    for _, plr in pairs(Players:GetPlayers()) do
+        if plr ~= player then
+            local char = plr.Character
+            local d = GetDrawings(plr)
+            local visible = false
+            if char and char:FindFirstChild("HumanoidRootPart") and char:FindFirstChild("Humanoid") and char.Humanoid.Health > 0 then
+                local hrp = char.HumanoidRootPart
+                local dist = (hrp.Position - Camera.CFrame.Position).Magnitude
+                if dist <= ESP_Settings.MaxDist then
+                    local pos, onScreen = Camera:WorldToViewportPoint(hrp.Position)
+                    if onScreen then
+                        visible = true
+                        local head = char:FindFirstChild("Head")
+                        if head then
+                            local headPos = Camera:WorldToViewportPoint(head.Position + Vector3.new(0, 1, 0))
+                            local legPos = Camera:WorldToViewportPoint(hrp.Position - Vector3.new(0, 3, 0))
+                            local height = math.abs(headPos.Y - legPos.Y)
+                            local width = height / 2
+                            d.Box.Size = Vector2.new(width, height); d.Box.Position = Vector2.new(pos.X - width/2, pos.Y - height/2); d.Box.Color = ESP_Settings.Box.Color; d.Box.Thickness = ESP_Settings.Box.Thickness; d.Box.Visible = ESP_Settings.Box.Enabled
+                            d.Name.Text = plr.DisplayName; d.Name.Position = Vector2.new(pos.X, pos.Y - height/2 - 16); d.Name.Color = ESP_Settings.Names.Color; d.Name.Visible = ESP_Settings.Names.Enabled
+                            d.Distance.Text = math.floor(dist) .. "m"; d.Distance.Position = Vector2.new(pos.X, pos.Y + height/2 + 2); d.Distance.Color = ESP_Settings.Distance.Color; d.Distance.Visible = ESP_Settings.Distance.Enabled
+                            d.Health.Text = "❤️ " .. math.floor(char.Humanoid.Health); d.Health.Position = Vector2.new(pos.X, pos.Y - height/2 - 32); d.Health.Color = ESP_Settings.Health.Color; d.Health.Visible = ESP_Settings.Health.Enabled
+                            d.Tracer.From = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y); d.Tracer.To = Vector2.new(pos.X, pos.Y); d.Tracer.Color = ESP_Settings.Lines.Color; d.Tracer.Thickness = ESP_Settings.Lines.Thickness; d.Tracer.Visible = ESP_Settings.Lines.Enabled
+                        end
+                        local lineIdx = 1
+                        for _, joint in pairs(SkeletonJoints) do
+                            local p1 = char:FindFirstChild(joint[1]); local p2 = char:FindFirstChild(joint[2])
+                            if p1 and p2 and lineIdx <= 15 then
+                                local pos1, vis1 = Camera:WorldToViewportPoint(p1.Position); local pos2, vis2 = Camera:WorldToViewportPoint(p2.Position)
+                                if vis1 and vis2 then
+                                    local line = d.Skeleton[lineIdx]; line.From = Vector2.new(pos1.X, pos1.Y); line.To = Vector2.new(pos2.X, pos2.Y); line.Color = ESP_Settings.Skeleton.Color; line.Thickness = ESP_Settings.Skeleton.Thickness; line.Visible = ESP_Settings.Skeleton.Enabled
+                                    lineIdx = lineIdx + 1
+                                end
+                            end
+                        end
+                        for i = lineIdx, 15 do d.Skeleton[i].Visible = false end
+                    end
+                end
+            end
+            if not visible then
+                d.Box.Visible = false; d.Name.Visible = false; d.Distance.Visible = false; d.Health.Visible = false; d.Tracer.Visible = false
+                for i=1, 15 do d.Skeleton[i].Visible = false end
+            end
+        end
+    end
+end)
+
+local _G_ActivePalette = nil
+local function CreateESPRow(name, key, yPos)
+    local Toggle = Instance.new("TextButton")
+    local ColorBtn = Instance.new("TextButton")
+    local ThkBox = Instance.new("TextBox")
+    Toggle.Parent = ESPPage; Toggle.Size = UDim2.new(0, 110, 0, 30); Toggle.Position = UDim2.new(0, 10, 0, yPos); Toggle.Text = name .. ": OFF"; Toggle.Font = Enum.Font.GothamSemibold; Toggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24); Toggle.TextColor3 = Color3.fromRGB(255, 255, 255); Toggle.TextSize = 11
+    ColorBtn.Parent = ESPPage; ColorBtn.Size = UDim2.new(0, 45, 0, 30); ColorBtn.Position = UDim2.new(0, 125, 0, yPos); ColorBtn.Text = "Cor"; ColorBtn.Font = Enum.Font.GothamBold; ColorBtn.BackgroundColor3 = ESP_Settings[key].Color; ColorBtn.TextColor3 = Color3.fromRGB(0, 0, 0); ColorBtn.TextSize = 11
+    ThkBox.Parent = ESPPage; ThkBox.Size = UDim2.new(0, 55, 0, 30); ThkBox.Position = UDim2.new(0, 175, 0, yPos); ThkBox.Text = tostring(ESP_Settings[key].Thickness); ThkBox.Font = Enum.Font.Gotham; ThkBox.BackgroundColor3 = Color3.fromRGB(45, 25, 28); ThkBox.TextColor3 = Color3.fromRGB(255, 255, 255); ThkBox.TextSize = 11
+    Toggle.MouseButton1Click:Connect(function()
+        ESP_Settings[key].Enabled = not ESP_Settings[key].Enabled
+        Toggle.Text = name .. (ESP_Settings[key].Enabled and ": ON" or ": OFF")
+        Toggle.BackgroundColor3 = ESP_Settings[key].Enabled and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    end)
+    ThkBox.FocusLost:Connect(function()
+        local val = tonumber(ThkBox.Text)
+        if val then ESP_Settings[key].Thickness = val else ThkBox.Text = tostring(ESP_Settings[key].Thickness) end
+    end)
+    ColorBtn.MouseButton1Click:Connect(function()
+        if _G_ActivePalette then _G_ActivePalette:Destroy() end
+        local pal = Instance.new("Frame"); _G_ActivePalette = pal; pal.Parent = ESPPage; pal.Size = UDim2.new(0, 200, 0, 50); pal.Position = UDim2.new(0, 15, 0, yPos + 35); pal.BackgroundColor3 = Color3.fromRGB(55, 15, 20)
+        local palCorner = Instance.new("UICorner"); palCorner.CornerRadius = UDim.new(0, 6); palCorner.Parent = pal
+        local layout = Instance.new("UIListLayout"); layout.Parent = pal; layout.FillDirection = Enum.FillDirection.Horizontal; layout.Padding = UDim.new(0, 5); layout.HorizontalAlignment = Enum.HorizontalAlignment.Center; layout.VerticalAlignment = Enum.VerticalAlignment.Center
+        local colors = {Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 0, 0), Color3.fromRGB(255, 255, 255), Color3.fromRGB(0, 150, 255), Color3.fromRGB(255, 255, 0), Color3.fromRGB(255, 0, 255), Color3.fromRGB(0, 255, 255), Color3.fromRGB(255, 165, 0)}
+        for _, c in ipairs(colors) do
+            local b = Instance.new("TextButton"); b.Parent = pal; b.Size = UDim2.new(0, 20, 0, 20); b.BackgroundColor3 = c; b.Text = ""
+            local bCorner = Instance.new("UICorner"); bCorner.CornerRadius = UDim.new(0, 4); bCorner.Parent = b
+            b.MouseButton1Click:Connect(function() ESP_Settings[key].Color = c; ColorBtn.BackgroundColor3 = c; pal:Destroy(); _G_ActivePalette = nil end)
+        end
+        task.delay(5, function() if pal then pal:Destroy() _G_ActivePalette = nil end end)
+    end)
+end
+CreateESPRow("Linhas", "Lines", 10); CreateESPRow("Nomes", "Names", 50); CreateESPRow("Distância", "Distance", 90); CreateESPRow("Esqueleto", "Skeleton", 130); CreateESPRow("Box", "Box", 170); CreateESPRow("Vida ❤️", "Health", 210)
+local DistLabel = Instance.new("TextLabel"); DistLabel.Parent = ESPPage; DistLabel.Size = UDim2.new(0, 120, 0, 30); DistLabel.Position = UDim2.new(0, 10, 0, 250); DistLabel.BackgroundTransparency = 1; DistLabel.TextColor3 = Color3.fromRGB(255, 255, 255); DistLabel.TextSize = 12; DistLabel.Font = Enum.Font.GothamSemibold; DistLabel.Text = "Distância Máx:"; DistLabel.TextXAlignment = Enum.TextXAlignment.Left
+local DistBox = Instance.new("TextBox"); DistBox.Parent = ESPPage; DistBox.Size = UDim2.new(0, 65, 0, 30); DistBox.Position = UDim2.new(0, 135, 0, 250); DistBox.Text = tostring(ESP_Settings.MaxDist); DistBox.TextColor3 = Color3.fromRGB(255, 255, 255); DistBox.BackgroundColor3 = Color3.fromRGB(45, 25, 28); DistBox.TextSize = 11; DistBox.Font = Enum.Font.Gotham
+DistBox.FocusLost:Connect(function()
+    local val = tonumber(DistBox.Text)
+    if val then ESP_Settings.MaxDist = val; ShowToast("Distância ESP: " .. val) else DistBox.Text = tostring(ESP_Settings.MaxDist) end
+end)
+
+-- TROLS PAGE UI
+local InfiniteJumpToggle = Instance.new("TextButton")
+InfiniteJumpToggle.Parent = TrollsPage; InfiniteJumpToggle.Size = UDim2.new(0, 210, 0, 30); InfiniteJumpToggle.Position = UDim2.new(0, 10, 0, 10); InfiniteJumpToggle.Text = "Jump Infinito: OFF"; InfiniteJumpToggle.Font = Enum.Font.GothamSemibold; InfiniteJumpToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24); InfiniteJumpToggle.TextColor3 = Color3.fromRGB(255, 255, 255); InfiniteJumpToggle.TextSize = 11
+InfiniteJumpToggle.MouseButton1Click:Connect(function()
+    _G_InfiniteJump = not _G_InfiniteJump
+    InfiniteJumpToggle.Text = _G_InfiniteJump and "Jump Infinito: ON" or "Jump Infinito: OFF"
+    InfiniteJumpToggle.BackgroundColor3 = _G_InfiniteJump and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    ShowToast(_G_InfiniteJump and "Jump Infinito Ativado!" or "Jump Infinito Desativado!")
+end)
+UserInputService.JumpRequest:Connect(function()
+    if _G_InfiniteJump then
+        local char = player.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
+        end
+    end
+end)
+
+local targetIdx = 1; local validTargets = {}; local _G_KillModeActive = false; local _G_Spectating = false; local _G_AutoKillLoop = false; local currentTarget = nil
+local AutoKillToggle = Instance.new("TextButton"); AutoKillToggle.Parent = TrollsPage; AutoKillToggle.Size = UDim2.new(0, 210, 0, 30); AutoKillToggle.Position = UDim2.new(0, 10, 0, 50); AutoKillToggle.Text = "Auto Kill (Loop): OFF"; AutoKillToggle.Font = Enum.Font.GothamSemibold; AutoKillToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24); AutoKillToggle.TextColor3 = Color3.fromRGB(255, 255, 255); AutoKillToggle.TextSize = 11
+local KillInfoLabel = Instance.new("TextLabel"); KillInfoLabel.Parent = TrollsPage; KillInfoLabel.Size = UDim2.new(0, 210, 0, 25); KillInfoLabel.Position = UDim2.new(0, 10, 0, 90); KillInfoLabel.BackgroundColor3 = Color3.fromRGB(45, 25, 28); KillInfoLabel.TextColor3 = Color3.fromRGB(255, 255, 255); KillInfoLabel.TextSize = 12; KillInfoLabel.Font = Enum.Font.GothamBold; KillInfoLabel.Text = "Modo Kill Inativo"
+local TargetLabel = Instance.new("TextLabel"); TargetLabel.Parent = TrollsPage; TargetLabel.Size = UDim2.new(0, 210, 0, 25); TargetLabel.Position = UDim2.new(0, 10, 0, 120); TargetLabel.BackgroundColor3 = Color3.fromRGB(55, 15, 20); TargetLabel.TextColor3 = Color3.fromRGB(255, 255, 255); TargetLabel.TextSize = 11; TargetLabel.Font = Enum.Font.GothamSemibold; TargetLabel.Text = "Vendo: Ninguém"
+local PrevTargetBtn = Instance.new("TextButton"); PrevTargetBtn.Parent = TrollsPage; PrevTargetBtn.Size = UDim2.new(0, 45, 0, 30); PrevTargetBtn.Position = UDim2.new(0, 10, 0, 155); PrevTargetBtn.Text = "<"; PrevTargetBtn.Font = Enum.Font.GothamBold; PrevTargetBtn.TextSize = 14; PrevTargetBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50); PrevTargetBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+local NextTargetBtn = Instance.new("TextButton"); NextTargetBtn.Parent = TrollsPage; NextTargetBtn.Size = UDim2.new(0, 45, 0, 30); NextTargetBtn.Position = UDim2.new(0, 60, 0, 155); NextTargetBtn.Text = ">"; NextTargetBtn.Font = Enum.Font.GothamBold; NextTargetBtn.TextSize = 14; NextTargetBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50); NextTargetBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+local ConfirmTargetBtn = Instance.new("TextButton"); ConfirmTargetBtn.Parent = TrollsPage; ConfirmTargetBtn.Size = UDim2.new(0, 100, 0, 30); ConfirmTargetBtn.Position = UDim2.new(0, 115, 0, 155); ConfirmTargetBtn.Text = "Confirmar Kill"; ConfirmTargetBtn.Font = Enum.Font.GothamBold; ConfirmTargetBtn.TextSize = 11; ConfirmTargetBtn.BackgroundColor3 = Color3.fromRGB(120, 30, 30); ConfirmTargetBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+local ExitKillBtn = Instance.new("TextButton"); ExitKillBtn.Parent = TrollsPage; ExitKillBtn.Size = UDim2.new(0, 210, 0, 30); ExitKillBtn.Position = UDim2.new(0, 10, 0, 195); ExitKillBtn.Text = "Sair do Modo Kill"; ExitKillBtn.Font = Enum.Font.GothamBold; ExitKillBtn.TextSize = 12; ExitKillBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 35); ExitKillBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local function getValidTargets()
+    validTargets = {}
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= player and p.Character and p.Character:FindFirstChild("Humanoid") and p.Character.Humanoid.Health > 0 then
+            table.insert(validTargets, p)
+        end
+    end
+end
+local function getNearestPlayer()
+    local nearest = nil; local minDist = math.huge
+    if not player.Character or not player.Character:FindFirstChild("HumanoidRootPart") then return nil end
+    local lHRP = player.Character.HumanoidRootPart
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= player and p.Character and p.Character:FindFirstChild("Humanoid") and p.Character.Humanoid.Health > 0 and p.Character:FindFirstChild("HumanoidRootPart") then
+            local dist = (p.Character.HumanoidRootPart.Position - lHRP.Position).Magnitude
+            if dist < minDist then minDist = dist; nearest = p end
+        end
+    end
+    return nearest
+end
+local function spectateTarget()
+    getValidTargets()
+    if #validTargets == 0 then TargetLabel.Text = "Vendo: Ninguém"; currentTarget = nil; return end
+    if targetIdx > #validTargets then targetIdx = 1 end
+    if targetIdx < 1 then targetIdx = #validTargets end
+    currentTarget = validTargets[targetIdx]; TargetLabel.Text = "Vendo: " .. currentTarget.DisplayName
+    if currentTarget.Character and currentTarget.Character:FindFirstChild("Humanoid") then Camera.CameraSubject = currentTarget.Character.Humanoid end
+end
+local function stopSpectate() _G_Spectating = false; Camera.CameraSubject = player.Character and player.Character:FindFirstChild("Humanoid") or nil end
+PrevTargetBtn.MouseButton1Click:Connect(function() targetIdx = targetIdx - 1; spectateTarget() end)
+NextTargetBtn.MouseButton1Click:Connect(function() targetIdx = targetIdx + 1; spectateTarget() end)
+ConfirmTargetBtn.MouseButton1Click:Connect(function()
+    if currentTarget then ConfirmText.Text = "Confirmar kill " .. currentTarget.DisplayName .. "?"; ConfirmKillFrame.Visible = true else ShowToast("Nenhum alvo selecionado!") end
+end)
+ExitKillBtn.MouseButton1Click:Connect(function()
+    _G_KillModeActive = false; _G_AutoKillLoop = false; _G_Spectating = false
+    AutoKillToggle.Text = "Auto Kill (Loop): OFF"; AutoKillToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+    ConfirmKillFrame.Visible = false; KillInfoLabel.Text = "Modo Kill Inativo"; TargetLabel.Text = "Vendo: Ninguém"
+    Camera.CameraSubject = player.Character and player.Character:FindFirstChild("Humanoid") or nil
+    ShowToast("Modo Kill finalizado. Até mais! 👋")
+end)
+AutoKillToggle.MouseButton1Click:Connect(function()
+    _G_AutoKillLoop = not _G_AutoKillLoop
+    AutoKillToggle.Text = _G_AutoKillLoop and "Auto Kill (Loop): ON" or "Auto Kill (Loop): OFF"
+    AutoKillToggle.BackgroundColor3 = _G_AutoKillLoop and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    if _G_AutoKillLoop then
+        ShowToast("Auto Kill Ligado! Ele vai matar sozinho.")
+        local nearest = getNearestPlayer()
+        if nearest then currentTarget = nearest; _G_KillModeActive = true; KillInfoLabel.Text = "Caçando: " .. currentTarget.DisplayName else ShowToast("Ninguém para matar agora.") end
+    else
+        _G_KillModeActive = false; KillInfoLabel.Text = "Modo Kill Inativo"
+        Camera.CameraSubject = player.Character and player.Character:FindFirstChild("Humanoid") or nil
+        ShowToast("Auto Kill Desligado.")
+    end
+end)
+ConfirmYesBtn.MouseButton1Click:Connect(function()
+    ConfirmKillFrame.Visible = false
+    if currentTarget then
+        _G_KillModeActive = true; stopSpectate()
+        ShowToast("Modo Kill Ativado em " .. currentTarget.DisplayName); KillInfoLabel.Text = "Caçando: " .. currentTarget.DisplayName
+    end
+end)
+ConfirmNoBtn.MouseButton1Click:Connect(function()
+    ConfirmKillFrame.Visible = false; ShowToast("Kill cancelada! ❌😢"); targetIdx = targetIdx + 1; spectateTarget()
+end)
+
+-- Loop do Kill Mode (Trolls)
+RunService.Heartbeat:Connect(function()
+    if _G_KillModeActive and currentTarget and player.Character then
+        local lChar = player.Character
+        local lHum = lChar:FindFirstChild("Humanoid"); local lHRP = lChar:FindFirstChild("HumanoidRootPart")
+        local tChar = currentTarget.Character; local tHum = tChar and tChar:FindFirstChild("Humanoid"); local tHRP = tChar and tChar:FindFirstChild("HumanoidRootPart")
+        if tHum and tHRP and tHum.Health > 0 then
+            lHum:SetStateEnabled(Enum.HumanoidStateType.Physics, false); lHum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false); lHum:ChangeState(Enum.HumanoidStateType.GettingUp)
+
+            -- Grudar exatamente atrás (Z +4) e olhar pra ele
+            _G_IgnoreTeleport = true
+            lHRP.CFrame = tHRP.CFrame * CFrame.new(0, 0, 4)
+            _G_LastPos = lHRP.Position
+            _G_IgnoreTeleport = false
+            lHRP.CFrame = CFrame.new(lHRP.Position, tHRP.Position)
+        else
+            _G_KillModeActive = false; ShowToast(currentTarget.DisplayName .. " foi eliminado!")
+            if _G_AutoKillLoop then
+                task.wait(0.5); local nextTarget = getNearestPlayer()
+                if nextTarget then currentTarget = nextTarget; _G_KillModeActive = true; KillInfoLabel.Text = "Caçando: " .. currentTarget.DisplayName else KillInfoLabel.Text = "Aguardando alvos..." end
+            else
+                task.wait(0.5); targetIdx = targetIdx + 1; spectateTarget()
+                if currentTarget then ConfirmText.Text = "Confirmar kill " .. currentTarget.DisplayName .. "?"; ConfirmKillFrame.Visible = true end
+            end
+        end
+    end
+end)
+task.spawn(function()
+    while true do
+        task.wait(1)
+        if _G_AutoKillLoop and not _G_KillModeActive then
+            local nextTarget = getNearestPlayer()
+            if nextTarget then currentTarget = nextTarget; _G_KillModeActive = true; KillInfoLabel.Text = "Caçando: " .. currentTarget.DisplayName end
+        end
+    end
+end)
+
+-- ADM PAGE UI
+local AdmTitle = Instance.new("TextLabel")
+AdmTitle.Parent = AdmPage; AdmTitle.Size = UDim2.new(0, 210, 0, 25); AdmTitle.Position = UDim2.new(0, 10, 0, 10); AdmTitle.BackgroundColor3 = Color3.fromRGB(45, 25, 28); AdmTitle.TextColor3 = Color3.fromRGB(255, 255, 255); AdmTitle.TextSize = 12; AdmTitle.Font = Enum.Font.GothamBold; AdmTitle.Text = "🛡️ SCANNER AUTOMÁTICO"
+local CreatorLabel = Instance.new("TextLabel")
+CreatorLabel.Parent = AdmPage; CreatorLabel.Size = UDim2.new(0, 210, 0, 25); CreatorLabel.Position = UDim2.new(0, 10, 0, 45); CreatorLabel.BackgroundColor3 = Color3.fromRGB(55, 15, 20); CreatorLabel.TextColor3 = Color3.fromRGB(100, 255, 100); CreatorLabel.TextSize = 11; CreatorLabel.Font = Enum.Font.GothamSemibold; CreatorLabel.Text = " 👑 Dono: Verificando..."; CreatorLabel.TextXAlignment = Enum.TextXAlignment.Left
+local AdminsLabel = Instance.new("TextLabel")
+AdminsLabel.Parent = AdmPage; AdminsLabel.Size = UDim2.new(0, 210, 0, 100); AdminsLabel.Position = UDim2.new(0, 10, 0, 80); AdminsLabel.BackgroundColor3 = Color3.fromRGB(55, 15, 20); AdminsLabel.TextColor3 = Color3.fromRGB(200, 200, 200); AdminsLabel.TextSize = 11; AdminsLabel.Font = Enum.Font.GothamMedium; AdminsLabel.TextWrapped = true; AdminsLabel.TextXAlignment = Enum.TextXAlignment.Left; AdminsLabel.TextYAlignment = Enum.TextYAlignment.Top; AdminsLabel.Text = " Procurando staff..."
+local AntiBanToggle = Instance.new("TextButton")
+AntiBanToggle.Parent = AdmPage; AntiBanToggle.Size = UDim2.new(0, 210, 0, 30); AntiBanToggle.Position = UDim2.new(0, 10, 0, 190); AntiBanToggle.Text = "Anti-Ban (Sair se puxar): OFF"; AntiBanToggle.Font = Enum.Font.GothamSemibold; AntiBanToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24); AntiBanToggle.TextColor3 = Color3.fromRGB(255, 255, 255); AntiBanToggle.TextSize = 11
+AntiBanToggle.MouseButton1Click:Connect(function()
+    _G_AntiBanEnabled = not _G_AntiBanEnabled
+    AntiBanToggle.Text = _G_AntiBanEnabled and "Anti-Ban (Sair se puxar): ON" or "Anti-Ban (Sair se puxar): OFF"
+    AntiBanToggle.BackgroundColor3 = _G_AntiBanEnabled and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    ShowToast(_G_AntiBanEnabled and "Anti-Ban Ativado!" or "Anti-Ban Desativado!")
+end)
+local function isStaff(plr)
+    local char = plr.Character
+    if char then
+        local head = char:FindFirstChild("Head")
+        if head then
+            for _, child in pairs(head:GetChildren()) do
+                if child:IsA("BillboardGui") then
+                    local tl = child:FindFirstChildOfClass("TextLabel")
+                    if tl then
+                        local txt = string.lower(tl.Text)
+                        if string.find(txt, "admin") or string.find(txt, "mod") or string.find(txt, "dev") or string.find(txt, "staff") or string.find(txt, "owner") then return true end
+                    end
+                end
+            end
+        end
+        for _, tool in pairs(char:GetChildren()) do
+            if tool:IsA("Tool") then
+                local tName = string.lower(tool.Name)
+                if string.find(tName, "admin") or string.find(tName, "ban") or string.find(tName, "kick") or string.find(tName, "mod") then return true end
+            end
+        end
+    end
+    return false
+end
+task.spawn(function()
+    while true do
+        task.wait(1)
+        local creatorId = game.CreatorId
+        local creatorPlr = Players:GetPlayerByUserId(creatorId)
+        if creatorPlr then
+            local dist = 0
+            if creatorPlr.Character and creatorPlr.Character:FindFirstChild("HumanoidRootPart") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                dist = math.floor((creatorPlr.Character.HumanoidRootPart.Position - player.Character.HumanoidRootPart.Position).Magnitude)
+            end
+            CreatorLabel.Text = " 👑 Dono: " .. creatorPlr.DisplayName .. " (" .. dist .. "m)"
+            if dist < 150 then CreatorLabel.TextColor3 = Color3.fromRGB(255, 50, 50) else CreatorLabel.TextColor3 = Color3.fromRGB(255, 255, 100) end
+        else
+            CreatorLabel.Text = " 👑 Dono: Offline"; CreatorLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+        end
+        local adminsText = " Admins/Mods:\n"
+        local foundAdmin = false
+        local nearestDist = math.huge
+        for _, p in pairs(Players:GetPlayers()) do
+            if p ~= player and p.UserId ~= creatorId then
+                if isStaff(p) then
+                    foundAdmin = true
+                    local dist = 0
+                    if p.Character and p.Character:FindFirstChild("HumanoidRootPart") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                        dist = math.floor((p.Character.HumanoidRootPart.Position - player.Character.HumanoidRootPart.Position).Magnitude)
+                    end
+                    adminsText = adminsText .. " • " .. p.DisplayName .. " (" .. dist .. "m)\n"
+                    if dist < nearestDist then nearestDist = dist end
+                end
+            end
+        end
+        if not foundAdmin then
+            adminsText = adminsText .. " Nenhum ADM online."; AdminsLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+        else
+            if nearestDist < 150 then adminsText = adminsText .. "\n ⚠️ PERTO DE VOCÊ!"; AdminsLabel.TextColor3 = Color3.fromRGB(255, 50, 50) else AdminsLabel.TextColor3 = Color3.fromRGB(255, 255, 100) end
+        end
+        AdminsLabel.Text = adminsText
+    end
+end)
+RunService.Heartbeat:Connect(function()
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local hrp = player.Character.HumanoidRootPart
+        if _G_AntiBanEnabled and not _G_IgnoreTeleport and _G_LastPos then
+            local dist = (hrp.Position - _G_LastPos).Magnitude
+            if dist > 300 then
+                ShowToast("Admin puxou/baniu! Saindo...")
+                task.wait(0.1)
+                player:Kick("Anti-Ban: Teleporte não autorizado detectado.")
+                return
+            end
+        end
+        _G_LastPos = hrp.Position
+    end
+end)
+
+----------------------------------------------------------------
+-- SCRIPT 2 PAGE
+----------------------------------------------------------------
+local SubTabContainer = Instance.new("Frame")
+SubTabContainer.Parent = Script2Page
+SubTabContainer.Size = UDim2.new(1, 0, 0, 25)
+SubTabContainer.BackgroundTransparency = 1
+
+local SubTab1Btn = Instance.new("TextButton")
+SubTab1Btn.Parent = SubTabContainer
+SubTab1Btn.Size = UDim2.new(0.5, -2, 0, 25)
+SubTab1Btn.Text = "CÂMERA + ALVO ⚔️"
+SubTab1Btn.Font = Enum.Font.GothamBold
+SubTab1Btn.TextSize = 10
+SubTab1Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SubTab1Btn.BackgroundColor3 = Color3.fromRGB(55, 15, 20)
+SubTab1Btn.BorderSizePixel = 0
+
+local SubTab2Btn = Instance.new("TextButton")
+SubTab2Btn.Parent = SubTabContainer
+SubTab2Btn.Size = UDim2.new(0.5, -2, 0, 25)
+SubTab2Btn.Position = UDim2.new(0.5, 2, 0, 0)
+SubTab2Btn.Text = "AUTO FARM BOLINHAS 🔴"
+SubTab2Btn.Font = Enum.Font.GothamBold
+SubTab2Btn.TextSize = 9
+SubTab2Btn.TextColor3 = Color3.fromRGB(150, 150, 150)
+SubTab2Btn.BackgroundColor3 = Color3.fromRGB(35, 10, 14)
+SubTab2Btn.BorderSizePixel = 0
+
+local SubPage1 = Instance.new("ScrollingFrame")
+SubPage1.Parent = Script2Page
+SubPage1.Size = UDim2.new(1, 0, 1, -30)
+SubPage1.Position = UDim2.new(0, 0, 0, 30)
+SubPage1.BackgroundTransparency = 1
+SubPage1.CanvasSize = UDim2.new(0, 0, 0, 350)
+SubPage1.ScrollBarThickness = 3
+SubPage1.Visible = true
+
+local SubPage1Layout = Instance.new("UIListLayout")
+SubPage1Layout.Parent = SubPage1
+SubPage1Layout.SortOrder = Enum.SortOrder.LayoutOrder
+SubPage1Layout.Padding = UDim.new(0, 5)
+SubPage1Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local SubPage2 = Instance.new("ScrollingFrame")
+SubPage2.Parent = Script2Page
+SubPage2.Size = UDim2.new(1, 0, 1, -30)
+SubPage2.Position = UDim2.new(0, 0, 0, 30)
+SubPage2.BackgroundTransparency = 1
+SubPage2.CanvasSize = UDim2.new(0, 0, 0, 60)
+SubPage2.ScrollBarThickness = 3
+SubPage2.Visible = false
+
+local SubPage2Layout = Instance.new("UIListLayout")
+SubPage2Layout.Parent = SubPage2
+SubPage2Layout.SortOrder = Enum.SortOrder.LayoutOrder
+SubPage2Layout.Padding = UDim.new(0, 6)
+SubPage2Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local function SwitchSubTab(subName)
+    SubPage1.Visible = (subName == "Sub1")
+    SubPage2.Visible = (subName == "Sub2")
+    SubTab1Btn.BackgroundColor3 = (subName == "Sub1") and Color3.fromRGB(55, 15, 20) or Color3.fromRGB(35, 10, 14)
+    SubTab1Btn.TextColor3 = (subName == "Sub1") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 150, 150)
+    SubTab2Btn.BackgroundColor3 = (subName == "Sub2") and Color3.fromRGB(55, 15, 20) or Color3.fromRGB(35, 10, 14)
+    SubTab2Btn.TextColor3 = (subName == "Sub2") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 150, 150)
+end
+SubTab1Btn.MouseButton1Click:Connect(function() SwitchSubTab("Sub1") end)
+SubTab2Btn.MouseButton1Click:Connect(function() SwitchSubTab("Sub2") end)
+
+-- SUB PAGE 1 CONTENT
+local DropdownPlayerBtn = Instance.new("TextButton")
+DropdownPlayerBtn.Parent = SubPage1
+DropdownPlayerBtn.Size = UDim2.new(0, 220, 0, 26)
+DropdownPlayerBtn.Text = "👤 Alvo: Selecionar Jogador"
+DropdownPlayerBtn.Font = Enum.Font.GothamSemibold
+DropdownPlayerBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+DropdownPlayerBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+DropdownPlayerBtn.TextSize = 10
+DropdownPlayerBtn.LayoutOrder = 1
+
+local PlayerListFrame = Instance.new("ScrollingFrame")
+PlayerListFrame.Parent = SubPage1
+PlayerListFrame.Size = UDim2.new(0, 220, 0, 0)
+PlayerListFrame.BackgroundColor3 = Color3.fromRGB(35, 10, 14)
+PlayerListFrame.BorderSizePixel = 0
+PlayerListFrame.Visible = false
+PlayerListFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+PlayerListFrame.ScrollBarThickness = 3
+PlayerListFrame.LayoutOrder = 2
+
+local PlayerListLayout = Instance.new("UIListLayout")
+PlayerListLayout.Parent = PlayerListFrame
+PlayerListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+PlayerListLayout.Padding = UDim.new(0, 2)
+
+local ViewTargetToggle = Instance.new("TextButton")
+ViewTargetToggle.Parent = SubPage1
+ViewTargetToggle.Size = UDim2.new(0, 220, 0, 26)
+ViewTargetToggle.Text = "👁️ Ver Alvo em Tempo Real: OFF"
+ViewTargetToggle.Font = Enum.Font.GothamSemibold
+ViewTargetToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+ViewTargetToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+ViewTargetToggle.TextSize = 10
+ViewTargetToggle.LayoutOrder = 3
+
+local ConfirmPlayerBtn = Instance.new("TextButton")
+ConfirmPlayerBtn.Parent = SubPage1
+ConfirmPlayerBtn.Size = UDim2.new(0, 220, 0, 28)
+ConfirmPlayerBtn.Text = "⚡ OK (Grudar Atrás & Anti-Ragdoll)"
+ConfirmPlayerBtn.Font = Enum.Font.GothamBold
+ConfirmPlayerBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+ConfirmPlayerBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ConfirmPlayerBtn.TextSize = 9
+ConfirmPlayerBtn.LayoutOrder = 4
+
+local StopTargetBtn = Instance.new("TextButton")
+StopTargetBtn.Parent = SubPage1
+StopTargetBtn.Size = UDim2.new(0, 220, 0, 26)
+StopTargetBtn.Text = "🛑 Sair / Desativar Alvo"
+StopTargetBtn.Font = Enum.Font.GothamBold
+StopTargetBtn.BackgroundColor3 = Color3.fromRGB(120, 40, 40)
+StopTargetBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+StopTargetBtn.TextSize = 10
+StopTargetBtn.LayoutOrder = 5
+
+local GodModeToggle = Instance.new("TextButton")
+GodModeToggle.Parent = SubPage1
+GodModeToggle.Size = UDim2.new(0, 220, 0, 26)
+GodModeToggle.Text = "🛡️ God Mode: OFF"
+GodModeToggle.Font = Enum.Font.GothamBold
+GodModeToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+GodModeToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+GodModeToggle.TextSize = 10
+GodModeToggle.LayoutOrder = 6
+
+local SpeedTitle = Instance.new("TextLabel")
+SpeedTitle.Parent = SubPage1
+SpeedTitle.Size = UDim2.new(0, 220, 0, 16)
+SpeedTitle.Text = "Velocidade / Delay:"
+SpeedTitle.Font = Enum.Font.GothamBold
+SpeedTitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+SpeedTitle.TextSize = 10
+SpeedTitle.BackgroundTransparency = 1
+SpeedTitle.TextXAlignment = Enum.TextXAlignment.Left
+SpeedTitle.LayoutOrder = 7
+
+local SpeedBoxContainer = Instance.new("Frame")
+SpeedBoxContainer.Parent = SubPage1
+SpeedBoxContainer.Size = UDim2.new(0, 220, 0, 26)
+SpeedBoxContainer.BackgroundTransparency = 1
+SpeedBoxContainer.LayoutOrder = 8
+
+local AutoClickToggle = Instance.new("TextButton")
+AutoClickToggle.Parent = SubPage1
+AutoClickToggle.Size = UDim2.new(0, 220, 0, 28)
+AutoClickToggle.Text = "⚔️ Auto Clique Ataque: OFF"
+AutoClickToggle.Font = Enum.Font.GothamBold
+AutoClickToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+AutoClickToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+AutoClickToggle.TextSize = 10
+AutoClickToggle.LayoutOrder = 9
+
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Parent = SubPage1
+StatusLabel.Size = UDim2.new(0, 220, 0, 18)
+StatusLabel.Text = "Status: Pronto"
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+StatusLabel.TextSize = 9
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Center
+StatusLabel.LayoutOrder = 10
+
+-- SUB PAGE 2 CONTENT
+local ToggleFarmBtn = Instance.new("TextButton")
+ToggleFarmBtn.Parent = SubPage2
+ToggleFarmBtn.Size = UDim2.new(0, 220, 0, 28)
+ToggleFarmBtn.Text = "🔴 Auto Farm Bolinhas: OFF"
+ToggleFarmBtn.Font = Enum.Font.GothamBold
+ToggleFarmBtn.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+ToggleFarmBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleFarmBtn.TextSize = 10
+ToggleFarmBtn.LayoutOrder = 1
+
+for _, btn in ipairs({ToggleFarmBtn, DropdownPlayerBtn, ViewTargetToggle, ConfirmPlayerBtn, StopTargetBtn, AutoClickToggle, GodModeToggle}) do
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 6)
+    c.Parent = btn
+end
+
+-- SCRIPT 2 VARIABLES
+local _G_AutoFarmFood = false
+local _G_ViewTarget = false
+local _G_AutoClicker = false
+local _G_GodMode = false
+local selectedTargetPlayer = nil
+local playerDropdownOpen = false
+
+local speedOptions = {0.05, 0.1, 0.15, 0.25, 0.5}
+local selectedSpeedIndex = 3
+local speedBoxButtons = {}
+
+local boxLayout = Instance.new("UIListLayout")
+boxLayout.Parent = SpeedBoxContainer
+boxLayout.FillDirection = Enum.FillDirection.Horizontal
+boxLayout.SortOrder = Enum.SortOrder.LayoutOrder
+boxLayout.Padding = UDim.new(0, 3)
+
+for i, spd in ipairs(speedOptions) do
+    local boxBtn = Instance.new("TextButton")
+    boxBtn.Parent = SpeedBoxContainer
+    boxBtn.Size = UDim2.new(0, 40, 0, 26)
+    boxBtn.Text = tostring(spd)
+    boxBtn.Font = Enum.Font.GothamBold
+    boxBtn.TextSize = 10
+    boxBtn.LayoutOrder = i
+
+    local cBx = Instance.new("UICorner")
+    cBx.CornerRadius = UDim.new(0, 4)
+    cBx.Parent = boxBtn
+
+    if i == selectedSpeedIndex then
+        boxBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+        boxBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    else
+        boxBtn.BackgroundColor3 = Color3.fromRGB(45, 25, 28)
+        boxBtn.TextColor3 = Color3.fromRGB(180, 180, 180)
+    end
+
+    table.insert(speedBoxButtons, boxBtn)
+
+    boxBtn.MouseButton1Click:Connect(function()
+        selectedSpeedIndex = i
+        for idx, btn in ipairs(speedBoxButtons) do
+            if idx == selectedSpeedIndex then
+                btn.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+                btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            else
+                btn.BackgroundColor3 = Color3.fromRGB(45, 25, 28)
+                btn.TextColor3 = Color3.fromRGB(180, 180, 180)
+            end
+        end
+        ShowToast("Velocidade: " .. spd)
+    end)
+end
+
+local function atualizarLayoutBotoes(isOpen)
+    playerDropdownOpen = isOpen
+    if isOpen then
+        PlayerListFrame.Visible = true
+        PlayerListFrame:TweenSize(UDim2.new(0, 220, 0, 90), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.2, true)
+        PlayerListFrame.CanvasSize = UDim2.new(0, 0, 0, (#Players:GetPlayers() - 1) * 25)
+    else
+        PlayerListFrame:TweenSize(UDim2.new(0, 220, 0, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.2, true)
+        task.delay(0.2, function()
+            if not playerDropdownOpen then PlayerListFrame.Visible = false end
+        end)
+    end
+end
+
+local function atualizarListaJogadores()
+    for _, child in pairs(PlayerListFrame:GetChildren()) do
+        if child:IsA("TextButton") then child:Destroy() end
+    end
+    local count = 0
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= player then
+            count = count + 1
+            local btn = Instance.new("TextButton")
+            btn.Parent = PlayerListFrame
+            btn.Size = UDim2.new(1, -4, 0, 24)
+            btn.BackgroundColor3 = Color3.fromRGB(45, 25, 28)
+            btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            btn.Text = " " .. p.Name
+            btn.TextSize = 10
+            btn.Font = Enum.Font.Gotham
+            btn.TextXAlignment = Enum.TextXAlignment.Left
+
+            btn.MouseButton1Click:Connect(function()
+                selectedTargetPlayer = p
+                DropdownPlayerBtn.Text = "👤 Alvo: " .. p.Name
+                atualizarLayoutBotoes(false)
+                ShowToast("Alvo: " .. p.Name)
+            end)
+        end
+    end
+    PlayerListFrame.CanvasSize = UDim2.new(0, 0, 0, count * 25)
+end
+
+DropdownPlayerBtn.MouseButton1Click:Connect(function()
+    if not playerDropdownOpen then
+        atualizarListaJogadores()
+        atualizarLayoutBotoes(true)
+    else
+        atualizarLayoutBotoes(false)
+    end
+end)
+
+ViewTargetToggle.MouseButton1Click:Connect(function()
+    _G_ViewTarget = not _G_ViewTarget
+    if _G_ViewTarget then
+        ViewTargetToggle.Text = "👁️ Ver Alvo em Tempo Real: ON"
+        ViewTargetToggle.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+        ShowToast("Câmera no alvo!")
+    else
+        if player.Character then
+            local hum = player.Character:FindFirstChildOfClass("Humanoid")
+            if hum then Camera.CameraSubject = hum end
+        end
+        ViewTargetToggle.Text = "👁️ Ver Alvo em Tempo Real: OFF"
+        ViewTargetToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+        ShowToast("Câmera retornou!")
+    end
+end)
+
+RunService.RenderStepped:Connect(function()
+    if _G_ViewTarget and selectedTargetPlayer and selectedTargetPlayer.Character then
+        local targetHum = selectedTargetPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if targetHum then Camera.CameraSubject = targetHum end
+    end
+end)
+
+ToggleFarmBtn.MouseButton1Click:Connect(function()
+    _G_AutoFarmFood = not _G_AutoFarmFood
+    ToggleFarmBtn.Text = _G_AutoFarmFood and "🔴 Auto Farm Bolinhas: ON" or "🔴 Auto Farm Bolinhas: OFF"
+    ToggleFarmBtn.BackgroundColor3 = _G_AutoFarmFood and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    ShowToast(_G_AutoFarmFood and "Auto Farm de Bolinhas ON" or "Auto Farm OFF")
+end)
+
+GodModeToggle.MouseButton1Click:Connect(function()
+    _G_GodMode = not _G_GodMode
+    GodModeToggle.Text = _G_GodMode and "🛡️ God Mode: ON" or "🛡️ God Mode: OFF"
+    GodModeToggle.BackgroundColor3 = _G_GodMode and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    ShowToast(_G_GodMode and "God Mode Ativado!" or "God Mode Desativado.")
+end)
+
+ConfirmPlayerBtn.MouseButton1Click:Connect(function()
+    if selectedTargetPlayer and selectedTargetPlayer.Character and selectedTargetPlayer.Character:FindFirstChild("HumanoidRootPart") then
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            if _G_ViewTarget then
+                _G_ViewTarget = false
+                ViewTargetToggle.Text = "👁️ Ver Alvo em Tempo Real: OFF"
+                ViewTargetToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+                local myHum = player.Character:FindFirstChildOfClass("Humanoid")
+                if myHum then Camera.CameraSubject = myHum end
+            end
+
+            local targetHRP = selectedTargetPlayer.Character.HumanoidRootPart
+            local myHRP = player.Character.HumanoidRootPart
+
+            -- Anti Ragdoll e Teleporte Inicial
+            _G_IgnoreTeleport = true
+            myHRP.CFrame = targetHRP.CFrame * CFrame.new(0, 0, 3.5)
+            _G_LastPos = myHRP.Position
+            _G_IgnoreTeleport = false
+
+            pcall(function()
+                local targetHum = selectedTargetPlayer.Character:FindFirstChildOfClass("Humanoid")
+                if targetHum then
+                    targetHum.PlatformStand = true
+                    targetHum.Sit = false
+                    for _, v in pairs(selectedTargetPlayer.Character:GetChildren()) do
+                        if v:IsA("LocalScript") and (v.Name:lower():find("ragdoll") or v.Name:lower():find("stun")) then
+                            v.Disabled = true
+                        end
+                    end
+                end
+            end)
+
+            _G_AutoClicker = true
+            AutoClickToggle.Text = "⚔️ Auto Clique Ataque: ON"
+            AutoClickToggle.BackgroundColor3 = Color3.fromRGB(180, 20, 35)
+
+            StatusLabel.Text = "Status: Grudado atrás"
+            StatusLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+            ShowToast("Grudado exatamente atrás do alvo!")
+
+            -- MINIMIZAR HUB AUTOMÁTICO PARA NÃO CLICAR NELE
+            _G_Minimized = true
+            ContentContainer.Visible = false
+            TabContainer.Visible = false
+            MainFrame.Size = UDim2.new(0, 240, 0, 35)
+            MinimizeBtn.Text = "+"
+        end
+    else
+        ShowToast("Selecione um jogador na lista primeiro!")
+    end
+end)
+
+StopTargetBtn.MouseButton1Click:Connect(function()
+    selectedTargetPlayer = nil
+    _G_AutoClicker = false
+    _G_ViewTarget = false
+    DropdownPlayerBtn.Text = "👤 Alvo: Selecionar Jogador"
+    AutoClickToggle.Text = "⚔️ Auto Clique Ataque: OFF"
+    AutoClickToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+    ViewTargetToggle.Text = "👁️ Ver Alvo em Tempo Real: OFF"
+    ViewTargetToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+    if player.Character then
+        local hum = player.Character:FindFirstChildOfClass("Humanoid")
+        if hum then Camera.CameraSubject = hum end
+    end
+    StatusLabel.Text = "Status: Desativado"
+    StatusLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    ShowToast("Alvo desativado!")
+end)
+
+AutoClickToggle.MouseButton1Click:Connect(function()
+    _G_AutoClicker = not _G_AutoClicker
+    AutoClickToggle.Text = _G_AutoClicker and "⚔️ Auto Clique Ataque: ON" or "⚔️ Auto Clique Ataque: OFF"
+    AutoClickToggle.BackgroundColor3 = _G_AutoClicker and Color3.fromRGB(180, 20, 35) or Color3.fromRGB(55, 20, 24)
+    ShowToast(_G_AutoClicker and "Auto Clique Ativado!" or "Auto Clique Pausado.")
+end)
+
+-- Lógica de Grudar em Tempo Real (A cada frame para não escapar)
+RunService.Heartbeat:Connect(function()
+    if _G_AutoClicker and selectedTargetPlayer and selectedTargetPlayer.Character and selectedTargetPlayer.Character:FindFirstChild("HumanoidRootPart") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        pcall(function()
+            local targetHum = selectedTargetPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if targetHum and targetHum.Health > 0 then
+                local targetHRP = selectedTargetPlayer.Character.HumanoidRootPart
+                local myHRP = player.Character.HumanoidRootPart
+
+                -- Zera velocidade para não ser empurrado e gruda atrás
+                _G_IgnoreTeleport = true
+                myHRP.Velocity = Vector3.new(0,0,0)
+                myHRP.AssemblyLinearVelocity = Vector3.new(0,0,0)
+                myHRP.CFrame = targetHRP.CFrame * CFrame.new(0, 0, 3.5)
+                _G_LastPos = myHRP.Position
+                _G_IgnoreTeleport = false
+                targetHum.PlatformStand = true
+            end
+        end)
+    end
+end)
+
+-- Lógica de Clique e Morte do Alvo (Script 2)
+task.spawn(function()
+    while true do
+        local delayBox = speedOptions[selectedSpeedIndex] or 0.15
+        task.wait(delayBox)
+
+        if _G_AutoClicker then
+            pcall(function()
+                local vim = game:GetService("VirtualInputManager")
+                if vim then
+                    vim:SendMouseButtonEvent(695, 206, 0, true, game, 0)
+                    task.wait(0.02)
+                    vim:SendMouseButtonEvent(695, 206, 0, false, game, 0)
+                end
+            end)
+        end
+
+        if selectedTargetPlayer and selectedTargetPlayer.Character and selectedTargetPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            pcall(function()
+                local targetHum = selectedTargetPlayer.Character:FindFirstChildOfClass("Humanoid")
+                if not targetHum or targetHum.Health <= 0 then
+                    if _G_AutoClicker then
+                        _G_AutoClicker = false
+                        _G_ViewTarget = false
+                        AutoClickToggle.Text = "⚔️ Auto Clique Ataque: OFF"
+                        AutoClickToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+                        ViewTargetToggle.Text = "👁️ Ver Alvo em Tempo Real: OFF"
+                        ViewTargetToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+                        if player.Character then
+                            local myHum = player.Character:FindFirstChildOfClass("Humanoid")
+                            if myHum then Camera.CameraSubject = myHum end
+                        end
+
+                        StatusLabel.Text = "Alvo morreu! (Selecione outro)"
+                        StatusLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
+                        ShowToast("Alvo derrotado! Selecione o próximo e clique OK.")
+
+                        selectedTargetPlayer = nil
+                        DropdownPlayerBtn.Text = "👤 Alvo: Selecionar Jogador"
+
+                        -- Teleporte Seguro para o Céu
+                        if player.Character then
+                            local myHum = player.Character:FindFirstChildOfClass("Humanoid")
+                            local myHRP = player.Character:FindFirstChild("HumanoidRootPart")
+                            if myHum then
+                                myHum.PlatformStand = false
+                                myHum.Sit = false
+                                myHum:ChangeState(Enum.HumanoidStateType.GettingUp)
+                            end
+                            if myHRP then
+                                _G_IgnoreTeleport = true
+                                myHRP.Velocity = Vector3.new(0,0,0)
+                                myHRP.AssemblyLinearVelocity = Vector3.new(0,0,0)
+                                myHRP.CFrame = CFrame.new(myHRP.Position.X, 300, myHRP.Position.Z)
+                                _G_LastPos = myHRP.Position
+                                _G_IgnoreTeleport = false
+                            end
+                        end
+                    end
+                end
+            end)
+        else
+            if _G_AutoClicker and selectedTargetPlayer then
+                _G_AutoClicker = false
+                _G_ViewTarget = false
+                AutoClickToggle.Text = "⚔️ Auto Clique Ataque: OFF"
+                AutoClickToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+                ViewTargetToggle.Text = "👁️ Ver Alvo em Tempo Real: OFF"
+                ViewTargetToggle.BackgroundColor3 = Color3.fromRGB(55, 20, 24)
+                if player.Character then
+                    local myHum = player.Character:FindFirstChildOfClass("Humanoid")
+                    if myHum then Camera.CameraSubject = myHum end
+                end
+                StatusLabel.Text = "Alvo ausente."
+                StatusLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
+                ShowToast("Alvo desconectou. Segure para não morrer!")
+
+                selectedTargetPlayer = nil
+                DropdownPlayerBtn.Text = "👤 Alvo: Selecionar Jogador"
+
+                if player.Character then
+                    local myHum = player.Character:FindFirstChildOfClass("Humanoid")
+                    local myHRP = player.Character:FindFirstChild("HumanoidRootPart")
+                    if myHum then
+                        myHum.PlatformStand = false
+                        myHum.Sit = false
+                        myHum:ChangeState(Enum.HumanoidStateType.GettingUp)
+                    end
+                    if myHRP then
+                        _G_IgnoreTeleport = true
+                        myHRP.Velocity = Vector3.new(0,0,0)
+                        myHRP.AssemblyLinearVelocity = Vector3.new(0,0,0)
+                        myHRP.CFrame = CFrame.new(myHRP.Position.X, 300, myHRP.Position.Z)
+                        _G_LastPos = myHRP.Position
+                        _G_IgnoreTeleport = false
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- God Mode Loop
+task.spawn(function()
+    while true do
+        task.wait(0.1)
+        if _G_GodMode and player.Character then
+            pcall(function()
+                local hum = player.Character:FindFirstChildOfClass("Humanoid") or player.Character:FindFirstChild("GodModeBypass")
+                if hum then
+                    hum.MaxHealth = math.huge
+                    hum.Health = math.huge
+                end
+            end)
+        end
+    end
+end)
+
+-- Loop de Auto Farm de Bolinhas
+task.spawn(function()
+    while true do
+        local delaySpeed = speedOptions[selectedSpeedIndex] or 0.15
+        task.wait(delaySpeed)
+
+        if _G_AutoFarmFood and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            pcall(function()
+                local myHRP = player.Character.HumanoidRootPart
+                local menorDist = math.huge
+                local melhorBolinha = nil
+
+                for _, obj in pairs(workspace:GetDescendants()) do
+                    if obj:IsA("BasePart") and (obj.Name == "Food" or obj.Name == "GoldFood" or obj.Name:lower():find("bolinha")) then
+                        local dist = (obj.Position - myHRP.Position).Magnitude
+                        if dist < menorDist then
+                            menorDist = dist
+                            melhorBolinha = obj
+                        end
+                    end
+                end
+
+                if melhorBolinha then
+                    _G_IgnoreTeleport = true
+                    myHRP.CFrame = melhorBolinha.CFrame + Vector3.new(0, 2, 0)
+                    _G_LastPos = myHRP.Position
+                    _G_IgnoreTeleport = false
+                end
+            end)
+        end
+    end
+end)
+
+-- HUD DE VIDA E DANO (Restaurada Perfeitamente)
+local targetHealthGui = nil
+local lastTargetHealth = 100
+
+local function clearTargetHealthGui()
+    if targetHealthGui then pcall(function() targetHealthGui:Destroy() end) end
+    targetHealthGui = nil
+end
+
+local function spawnDamageIndicator(character, damage)
+    pcall(function()
+        local head = character:FindFirstChild("Head")
+        if not head then return end
+
+        local bb = Instance.new("BillboardGui")
+        bb.Parent = head
+        bb.Adornee = head
+        bb.Size = UDim2.new(0, 50, 0, 20)
+        bb.StudsOffset = Vector3.new(math.random(-1, 1), 2, 0)
+        bb.AlwaysOnTop = true
+
+        local txt = Instance.new("TextLabel")
+        txt.Parent = bb
+        txt.Size = UDim2.new(1, 0, 1, 0)
+        txt.BackgroundTransparency = 1
+        txt.TextColor3 = Color3.fromRGB(255, 50, 50)
+        txt.TextStrokeTransparency = 0.5
+        txt.Font = Enum.Font.GothamBold
+        txt.TextSize = 16
+        txt.Text = "-" .. math.floor(damage)
+
+        task.spawn(function()
+            local start = tick()
+            while tick() - start < 1 do
+                task.wait()
+                bb.StudsOffset = bb.StudsOffset + Vector3.new(0, 0.08, 0)
+                txt.TextTransparency = txt.TextTransparency + 0.04
+            end
+            bb:Destroy()
+        end)
+    end)
+end
+
+task.spawn(function()
+    while true do
+        task.wait(0.1)
+        if selectedTargetPlayer and selectedTargetPlayer.Character then
+            pcall(function()
+                local hum = selectedTargetPlayer.Character:FindFirstChildOfClass("Humanoid")
+                local head = selectedTargetPlayer.Character:FindFirstChild("Head")
+
+                if hum and head then
+                    if not targetHealthGui or not targetHealthGui.Parent or targetHealthGui.Adornee ~= head then
+                        clearTargetHealthGui()
+                        targetHealthGui = Instance.new("BillboardGui")
+                        targetHealthGui.Parent = head
+                        targetHealthGui.Adornee = head
+                        targetHealthGui.Size = UDim2.new(0, 100, 0, 40)
+                        targetHealthGui.StudsOffset = Vector3.new(0, 3, 0)
+                        targetHealthGui.AlwaysOnTop = true
+
+                        local bg = Instance.new("Frame")
+                        bg.Parent = targetHealthGui
+                        bg.Size = UDim2.new(1, 0, 0, 20)
+                        bg.Position = UDim2.new(0, 0, 0.5, 0)
+                        bg.BackgroundColor3 = Color3.fromRGB(55, 15, 20)
+                        bg.BackgroundTransparency = 0.3
+
+                        local txt = Instance.new("TextLabel")
+                        txt.Parent = bg
+                        txt.Size = UDim2.new(1, 0, 1, 0)
+                        txt.BackgroundTransparency = 1
+                        txt.TextColor3 = Color3.fromRGB(255, 255, 255)
+                        txt.TextStrokeTransparency = 0.5
+                        txt.Font = Enum.Font.GothamBold
+                        txt.TextSize = 14
+                        txt.Name = "HealthText"
+                    end
+
+                    local healthTxt = targetHealthGui:FindFirstChild("HealthText", true)
+                    if healthTxt then
+                        healthTxt.Text = math.floor(hum.Health) .. " / " .. math.floor(hum.MaxHealth)
+                    end
+
+                    if hum.Health < lastTargetHealth then
+                        local dmg = lastTargetHealth - hum.Health
+                        spawnDamageIndicator(selectedTargetPlayer.Character, dmg)
+                    end
+                    lastTargetHealth = hum.Health
+                else
+                    clearTargetHealthGui()
+                end
+            end)
+        else
+            clearTargetHealthGui()
+            lastTargetHealth = 100
+        end
+    end
+end)
+
+task.spawn(function()
+    task.wait(0.8)
+    ShowToast("Bem-vindo ao PEDRO MONOBOLA HUB!")
+    task.wait(2.5)
+    ShowToast("Dino: Minha vida de Dino")
+    task.wait(2.5)
+    ShowToast("Inscreva-se para mais scripts! 😅")
+end)
